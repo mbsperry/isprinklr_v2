@@ -348,8 +348,12 @@ void Sequencer::showInterrupted(const std::string& runName,
   entries_ = std::move(entries);
   runName_ = runName;
   for (Entry& e : entries_) {
-    // A zone that was running has finished on the Pro-C by itself (or will).
-    if (e.outcome == Outcome::kPending) e.outcome = Outcome::kInterrupted;
+    // Nothing here is running or waiting any more. The zone that was running
+    // is finished on the Pro-C by its own timer, but this controller lost
+    // track of it, so it reads as interrupted like the zones behind it.
+    if (e.outcome == Outcome::kPending || e.outcome == Outcome::kRunning) {
+      e.outcome = Outcome::kInterrupted;
+    }
   }
   index_ = entries_.size();
   state_ = State::kIdle;
