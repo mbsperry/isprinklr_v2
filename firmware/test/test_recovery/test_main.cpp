@@ -140,6 +140,10 @@ void test_long_outage_skips() {
   s.showInterrupted(c.runName, c.entries);
   TEST_ASSERT_TRUE(s.idle());
   TEST_ASSERT_EQUAL(Outcome::kInterrupted, s.entries()[2].outcome);
+  for (const seq::Entry& e : s.entries()) {
+    TEST_ASSERT_NOT_EQUAL(Outcome::kRunning, e.outcome);
+    TEST_ASSERT_NOT_EQUAL(Outcome::kPending, e.outcome);
+  }
   s.tick(10 * kMin, 0);
   TEST_ASSERT_EQUAL_UINT(0, port.log.size());
 }

@@ -164,6 +164,10 @@ Phase 4 adds the run, the daily trigger, and reboot recovery:
   - `none`
   - `waiting_for_time`: an interrupted run was found at boot
   - `resumed` or `skipped`: per open decision 1, with `late_seconds`
+    (left out when it is 0). After `skipped`, no entry is `running` or
+    `pending`: the zone that was running when power failed and every zone
+    behind it read `interrupted`.
+  - the result describes the most recent boot and stays until the next one
   - `superseded`: a manual start came first
   - `checkpoint_unreadable`
 
