@@ -43,7 +43,10 @@ export default function Home() {
   return (
     <main className="page">
       <header className="spread">
-        <span className="muted" style={{ fontWeight: 600, fontSize: 15 }}>{partOfDay(now)}</span>
+        <span className="row" style={{ gap: 10 }}>
+          <img src="/logo-128.png" alt="iSprinklr" width={32} height={32} style={{ display: 'block' }} />
+          <span className="muted" style={{ fontWeight: 600, fontSize: 15 }}>{partOfDay(now)}</span>
+        </span>
         <Connection />
       </header>
 
