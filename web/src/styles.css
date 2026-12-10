@@ -172,8 +172,7 @@ a.btn:hover { color: var(--ink); }
   text-align: center;
 }
 a.zone-btn:hover { color: var(--ink); }
-.zone-btn:nth-child(odd) { background: linear-gradient(180deg, #fff, #fbf1ea); }
-.zone-btn:nth-child(even) { background: linear-gradient(180deg, #fff, #eef2f9); }
+.zone-btn { background: linear-gradient(180deg, #fff, #fbf1ea); }
 
 .chips { display: flex; gap: 8px; }
 .chip {
