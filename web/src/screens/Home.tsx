@@ -42,8 +42,14 @@ export default function Home() {
 
   return (
     <main className="page">
-      <header className="spread">
-        <span className="muted" style={{ fontWeight: 600, fontSize: 15 }}>{partOfDay(now)}</span>
+      <header className="sky">
+        <div>
+          <div className="brand">
+            <img className="hex" src="/logo-hex.png" alt="" width={57} height={64} />
+            <img className="word" src="/wordmark.svg" alt="iSprinklr" width={155} height={30} />
+          </div>
+          <p className="greet">{partOfDay(now)}</p>
+        </div>
         <Connection />
       </header>
 

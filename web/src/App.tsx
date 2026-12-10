@@ -20,6 +20,7 @@ export default function App() {
   const showTabs = !/^\/schedules\/.+/.test(pathname);
   return (
     <>
+      <div className="sky-strip" aria-hidden="true" />
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/water" element={<Water />} />
