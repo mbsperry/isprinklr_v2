@@ -37,7 +37,7 @@ void setup() {
 
   Serial.begin(115200);
   delay(200);  // let USB CDC enumerate before the first log line
-  LOGI("main", "iSprinklr v2 firmware %s (phase 5)", FW_VERSION);
+  LOGI("main", "iSprinklr v2 firmware %s", FW_VERSION);
 
   // Before anything that can fail: if the last few boots never reached a healthy
   // state, this reverts to the previous OTA slot and does not return.
